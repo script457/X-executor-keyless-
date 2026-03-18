@@ -1,0 +1,188 @@
+-- X executor (With Search Scripts Panel)
+
+local TweenService = game:GetService("TweenService")
+
+-- GUI
+local gui = Instance.new("ScreenGui", game.CoreGui)
+gui.Name = "Xexecutor"
+
+-- OPEN BUTTON
+local openBtn = Instance.new("TextButton", gui)
+openBtn.Size = UDim2.new(0,60,0,60)
+openBtn.Position = UDim2.new(0.5,-30,0,10)
+openBtn.Text = "X"
+openBtn.BackgroundColor3 = Color3.fromRGB(20,20,20)
+openBtn.TextColor3 = Color3.new(1,1,1)
+openBtn.TextScaled = true
+openBtn.BorderSizePixel = 0
+Instance.new("UICorner", openBtn).CornerRadius = UDim.new(1,0)
+
+-- MAIN FRAME
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.new(0,500,0,320)
+frame.Position = UDim2.new(0.5,-250,1,400)
+frame.BackgroundColor3 = Color3.fromRGB(25,25,25)
+frame.BorderSizePixel = 0
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0,20)
+
+-- TITLE
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1,0,0,40)
+title.Text = "X executor"
+title.TextColor3 = Color3.new(1,1,1)
+title.BackgroundTransparency = 1
+title.TextScaled = true
+
+-- PARTICLES
+local particles = Instance.new("ParticleEmitter", frame)
+particles.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+particles.Rate = 120
+particles.Speed = NumberRange.new(3,6)
+particles.Lifetime = NumberRange.new(0.4,0.8)
+particles.Enabled = false
+
+-- TEXTBOX
+local box = Instance.new("TextBox", frame)
+box.Size = UDim2.new(0.9,0,0,150)
+box.Position = UDim2.new(0.05,0,0.15,0)
+box.Text = "print('hello world..')"
+box.BackgroundColor3 = Color3.fromRGB(40,40,40)
+box.TextColor3 = Color3.new(1,1,1)
+box.TextWrapped = true
+box.MultiLine = true
+box.ClearTextOnFocus = false
+Instance.new("UICorner", box).CornerRadius = UDim.new(0,12)
+
+-- EXECUTE
+local exec = Instance.new("TextButton", frame)
+exec.Size = UDim2.new(0.4,0,0,45)
+exec.Position = UDim2.new(0.05,0,0.68,0)
+exec.Text = "Execute"
+exec.BackgroundColor3 = Color3.fromRGB(60,60,60)
+exec.TextColor3 = Color3.new(1,1,1)
+Instance.new("UICorner", exec)
+
+-- CLEAR
+local clear = Instance.new("TextButton", frame)
+clear.Size = UDim2.new(0.4,0,0,45)
+clear.Position = UDim2.new(0.55,0,0.68,0)
+clear.Text = "Clear"
+clear.BackgroundColor3 = Color3.fromRGB(60,60,60)
+clear.TextColor3 = Color3.new(1,1,1)
+Instance.new("UICorner", clear)
+
+-- SEARCH BUTTON
+local searchBtn = Instance.new("TextButton", frame)
+searchBtn.Size = UDim2.new(0.9,0,0,40)
+searchBtn.Position = UDim2.new(0.05,0,0.85,0)
+searchBtn.Text = "Search Scripts"
+searchBtn.BackgroundColor3 = Color3.fromRGB(50,50,50)
+searchBtn.TextColor3 = Color3.new(1,1,1)
+Instance.new("UICorner", searchBtn)
+
+-- CLOSE BUTTON
+local close = Instance.new("TextButton", frame)
+close.Size = UDim2.new(0,35,0,35)
+close.Position = UDim2.new(1,-45,0,5)
+close.Text = "X"
+close.BackgroundColor3 = Color3.fromRGB(90,0,0)
+close.TextColor3 = Color3.new(1,1,1)
+Instance.new("UICorner", close).CornerRadius = UDim.new(1,0)
+
+-- SEARCH PANEL (LEFT SIDE)
+local searchFrame = Instance.new("Frame", gui)
+searchFrame.Size = UDim2.new(0,300,1,0)
+searchFrame.Position = UDim2.new(-1,0,0,0)
+searchFrame.BackgroundColor3 = Color3.fromRGB(20,20,20)
+Instance.new("UICorner", searchFrame).CornerRadius = UDim.new(0,15)
+
+-- SEARCH BOX
+local searchBox = Instance.new("TextBox", searchFrame)
+searchBox.Size = UDim2.new(0.9,0,0,40)
+searchBox.Position = UDim2.new(0.05,0,0.05,0)
+searchBox.PlaceholderText = "Search..."
+searchBox.BackgroundColor3 = Color3.fromRGB(40,40,40)
+searchBox.TextColor3 = Color3.new(1,1,1)
+Instance.new("UICorner", searchBox)
+
+-- SCRIPT LIST
+local scripts = {
+    ["Dex Explorer"] = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/peyton2465/Dex/master/out.lua"))()',
+    ["Nameless Admin"] = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/NamelessAdmin/main/Source"))()',
+    ["X executor old"] = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/script457/Executor-X/refs/heads/main/Executor%20X%20keyless"))()'
+}
+
+local y = 0.15
+
+for name, code in pairs(scripts) do
+    local btn = Instance.new("TextButton", searchFrame)
+    btn.Size = UDim2.new(0.9,0,0,40)
+    btn.Position = UDim2.new(0.05,0,y,0)
+    btn.Text = name
+    btn.BackgroundColor3 = Color3.fromRGB(50,50,50)
+    btn.TextColor3 = Color3.new(1,1,1)
+    Instance.new("UICorner", btn)
+
+    btn.MouseButton1Click:Connect(function()
+        box.Text = code
+    end)
+
+    y = y + 0.1
+end
+
+-- TWEENS
+local openTween = TweenService:Create(frame, TweenInfo.new(0.6), {
+    Position = UDim2.new(0.5,-250,0.5,-160)
+})
+
+local closeTween = TweenService:Create(frame, TweenInfo.new(0.6), {
+    Position = UDim2.new(0.5,-250,1,400)
+})
+
+local searchOpen = TweenService:Create(searchFrame, TweenInfo.new(0.5), {
+    Position = UDim2.new(0,0,0,0)
+})
+
+local searchClose = TweenService:Create(searchFrame, TweenInfo.new(0.5), {
+    Position = UDim2.new(-1,0,0,0)
+})
+
+-- OPEN HUB
+openBtn.MouseButton1Click:Connect(function()
+    particles.Enabled = true
+    openTween:Play()
+    task.wait(0.6)
+    particles.Enabled = false
+end)
+
+-- CLOSE HUB
+close.MouseButton1Click:Connect(function()
+    particles.Enabled = true
+    closeTween:Play()
+    searchClose:Play()
+    task.wait(0.6)
+    particles.Enabled = false
+end)
+
+-- SEARCH TOGGLE
+local opened = false
+searchBtn.MouseButton1Click:Connect(function()
+    if opened then
+        searchClose:Play()
+    else
+        searchOpen:Play()
+    end
+    opened = not opened
+end)
+
+-- EXECUTE
+exec.MouseButton1Click:Connect(function()
+    pcall(function()
+        loadstring(box.Text)()
+    end)
+end)
+
+-- CLEAR
+clear.MouseButton1Click:Connect(function()
+    box.Text = ""
+end)
